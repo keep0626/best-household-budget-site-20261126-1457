@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家计本 · 家庭预算</title>
+<meta name="description" content="家计本：一个家庭的月度预算工具。收支总览、分类预算、支出记账、储蓄目标与账单提醒，都能直接用。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f6f6a'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E%E5%AE%B6%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="#/overview">家计本<small>JIÀ JÌ BĚN · 家庭预算</small></a>
+    <nav class="nav" aria-label="栏目">
+      <a class="nav-link" data-route="/overview" href="#/overview">总览</a>
+      <a class="nav-link" data-route="/budget" href="#/budget">预算</a>
+      <a class="nav-link" data-route="/expenses" href="#/expenses">记账</a>
+      <a class="nav-link" data-route="/savings" href="#/savings">储蓄目标</a>
+      <a class="nav-link" data-route="/bills" href="#/bills">账单与对比</a>
+    </nav>
+  </div>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="foot">
+  <p>家计本 · 示例家庭月度预算演示站。页面里的家庭与数字均为虚构示例，可在预算、记账、储蓄栏目里自由改动；改动只存在你自己的浏览器里，不上传、不跨设备同步。</p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
