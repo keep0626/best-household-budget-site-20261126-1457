@@ -1,22 +1,27 @@
-// 家计本参赛作品的交卷程序：把 app/ 与 screenshots/ 复制到输出目录，
-// 再用 kit 的 dossier 库写出 /output/dossier.json。
-// Node 22，标准库 only。输出目录由 MAKEFUN_OUTPUT_DIR 指定，默认 /output。
+import { cpSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildDossier } from "./vendor/makefun-frontend.ts";
 
-import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
-import { buildDossier } from './vendor/makefun-frontend.ts';
-
+// Resolve paths relative to this file so the program works from any cwd.
 const repoRoot = dirname(fileURLToPath(import.meta.url));
-const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 
-rmSync(outDir, { recursive: true, force: true });
+// The output directory itself may be a mounted volume, so only clear
+// entries inside it — never remove the directory itself.
 mkdirSync(outDir, { recursive: true });
-cpSync(join(repoRoot, 'app'), join(outDir, 'app'), { recursive: true });
-cpSync(join(repoRoot, 'screenshots'), join(outDir, 'screenshots'), { recursive: true });
+rmSync(join(outDir, "app"), { recursive: true, force: true });
+rmSync(join(outDir, "screenshots"), { recursive: true, force: true });
+rmSync(join(outDir, "dossier.json"), { force: true });
 
+// Copy the built app and screenshots into the output directory.
+cpSync(join(repoRoot, "app"), join(outDir, "app"), { recursive: true });
+cpSync(join(repoRoot, "screenshots"), join(outDir, "screenshots"), { recursive: true });
+
+// Build the submission dossier from what was just copied.
+const dossierPath = join(outDir, "dossier.json");
 writeFileSync(
-  join(outDir, 'dossier.json'),
+  dossierPath,
   buildDossier(outDir, {
     text_max_bytes: 163840,
     screenshots: { max: 3, max_bytes: 262144 },
@@ -25,4 +30,4 @@ writeFileSync(
   }),
 );
 
-console.log('wrote ' + outDir + '/dossier.json');
+console.log(`Wrote dossier to ${dossierPath}`);
